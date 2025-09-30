@@ -1,0 +1,7 @@
+[
+  {
+    "name": "libelle",
+    "type": "string",
+    "validations": "required,max:255"
+  }
+]
