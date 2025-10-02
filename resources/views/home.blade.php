@@ -9,10 +9,11 @@
             <div class="col-12 col-md-4 mb-3">
                 <div class="card card-primary card-outline shadow">
                     <div class="card-body box-profile text-center">
-                        {{-- Avatar --}}
+                        
+                        {{-- Photo de profil --}}
                         <img class="profile-user-img img-fluid img-circle mb-3"
-                            src="{{ Auth::user()->avatar ? asset('storage/' . Auth::user()->avatar) : asset('images/default-avatar.png') . urlencode(Auth::user()->name) . '&background=0D8ABC&color=fff&size=100' }}"
-                            alt="Avatar" style="width:120px;height:120px;object-fit:cover;">
+                            src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
+                            alt="Photo de Profil" style="width:120px;height:120px;object-fit:cover;">
 
                         <h3 class="profile-username">{{ Auth::user()->name }}</h3>
                         <p class="text-muted">{{ Auth::user()->email }}</p>
@@ -50,8 +51,6 @@
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-
-                    
                 </div>
             </div>
         </div>
@@ -147,7 +146,7 @@
             }
         });
 
-        // Graphique lignes (fictif : entrants/sortants dynamiques)
+        // Graphique lignes
         new Chart(document.getElementById('lineChart'), {
             type: 'line',
             data: {

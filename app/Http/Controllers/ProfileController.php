@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -29,7 +30,7 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
-            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'photo_profil' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         // Prépare les données à mettre à jour
@@ -43,10 +44,10 @@ class ProfileController extends Controller
             $data['password'] = Hash::make($request->password);
         }
 
-        // Upload de l’avatar si fourni
-        if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('images/avatars', 'public');
-            $data['avatar'] = $path;
+        // Upload de la photo de profil si fournie
+        if ($request->hasFile('photo_profil')) {
+            $path = $request->file('photo_profil')->store('images/profils', 'public');
+            $data['photo_profil'] = $path;
         }
 
         // Mise à jour utilisateur

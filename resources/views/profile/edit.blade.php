@@ -66,18 +66,18 @@
                                    class="form-control" placeholder="Confirmer le mot de passe">
                         </div>
 
-                        {{-- Avatar --}}
+                        {{-- Photo de profil --}}
                         <div class="form-group">
-                            <label for="avatar">Avatar</label>
+                            <label for="photo_profil">Photo de profil</label>
                             <div class="mb-3">
-                                <img id="avatarPreview" 
-                                     src="{{ $user->avatar ? asset('storage/'.$user->avatar) : asset('images/default-avatar.png') }}" 
-                                     alt="Aperçu Avatar" class="img-thumbnail" width="120">
+                                <img id="photoPreview" 
+                                     src="{{ $user->photo_profil ? asset('storage/'.$user->photo_profil) : asset('images/default-profile.png') }}" 
+                                     alt="Aperçu Photo" class="img-thumbnail" width="120" style="object-fit:cover;">
                             </div>
-                            <input type="file" name="avatar" id="avatar" 
-                                   class="form-control-file @error('avatar') is-invalid @enderror" 
-                                   accept="image/*" onchange="previewAvatar(event)">
-                            @error('avatar')
+                            <input type="file" name="photo_profil" id="photo_profil" 
+                                   class="form-control-file @error('photo_profil') is-invalid @enderror" 
+                                   accept="image/*" onchange="previewPhoto(event)">
+                            @error('photo_profil')
                                 <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
                         </div>
@@ -99,12 +99,12 @@
     </div>
 </div>
 
-{{-- Aperçu instantané avatar --}}
+{{-- Aperçu instantané photo --}}
 <script>
-    function previewAvatar(event) {
+    function previewPhoto(event) {
         const reader = new FileReader();
         reader.onload = function(){
-            document.getElementById('avatarPreview').src = reader.result;
+            document.getElementById('photoPreview').src = reader.result;
         }
         reader.readAsDataURL(event.target.files[0]);
     }

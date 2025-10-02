@@ -13,10 +13,10 @@
                 </div>
 
                 <div class="card-body text-center">
-                    {{-- Avatar --}}
+                    {{-- Photo de profil --}}
                     <div class="mb-3">
-                        <img src="{{ Auth::user()->avatar ? asset('storage/'.$user->avatar) : asset('images/default-avatar.png') }}" 
-                             alt="Avatar utilisateur" class="rounded-circle shadow" width="150" height="150">
+                        <img src="{{ $user->photo_profil ? asset('storage/'.$user->photo_profil) : asset('images/default-profile.png') }}" 
+                             alt="Photo de profil" class="rounded-circle shadow" width="150" height="150" style="object-fit:cover;">
                     </div>
 
                     {{-- Nom --}}

@@ -21,8 +21,10 @@ class CreateUsersTable extends Migration
 
             // ✅ Email unique
             $table->string('email')->unique();
+            $table->string('photo_profil')->nullable()->comment('Chemin de la photo de profil');
+       
             $table->string('avatar')->nullable();
-
+            
             // ✅ Email vérifié (optionnel)
             $table->timestamp('email_verified_at')->nullable();
 

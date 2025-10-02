@@ -60,8 +60,8 @@
             <!-- Profil utilisateur -->
             <div class="sidebar-user text-center p-3 mb-3" style="background-color: #1e3a8a; border-radius: 8px;">
                 <div class="image mb-2">
-                    <img src="{{ Auth::user()->avatar ? asset('storage/' . Auth::user()->avatar) : asset('images/default-avatar.png') }}"
-                        class="img-circle elevation-3" alt="Avatar de {{ Auth::user()->name }}"
+                    <img src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
+                        class="img-circle elevation-3" alt="Photo de profil de {{ Auth::user()->name }}"
                         style="width:80px; height:80px; border:3px solid #fff; object-fit:cover;">
                 </div>
                 <div class="info">
@@ -88,13 +88,12 @@
                         </li>
 
                         <!-- Menu Gestion des Courriers -->
-                        <li
-                            class="nav-item has-treeview 
-                        {{ request()->routeIs('courriers.*') || request()->routeIs('typeCourriers.*') || request()->routeIs('suiviCourriers.*') || request()->routeIs('notifications.*') ? 'menu-open' : '' }}">
+                        <li class="nav-item has-treeview 
+                            {{ request()->routeIs('courriers.*') || request()->routeIs('typeCourriers.*') || request()->routeIs('suiviCourriers.*') || request()->routeIs('notifications.*') ? 'menu-open' : '' }}">
 
                             <a href="#"
                                 class="nav-link 
-                           {{ request()->routeIs('courriers.*') || request()->routeIs('typeCourriers.*') || request()->routeIs('suiviCourriers.*') || request()->routeIs('notifications.*') ? 'active' : '' }}">
+                                {{ request()->routeIs('courriers.*') || request()->routeIs('typeCourriers.*') || request()->routeIs('suiviCourriers.*') || request()->routeIs('notifications.*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-envelope-open-text"></i>
                                 <p>
                                     Gestion des Courriers
@@ -119,7 +118,6 @@
                                     </a>
                                 </li>
 
-                                
                             </ul>
                         </li>
                     </ul>
@@ -136,7 +134,7 @@
 
         <!-- Footer -->
         <footer class="main-footer text-center">
-            <strong>Gestion Electronique de Documents, developpé par Moussa KOUROUMA &copy; 2025</strong>
+            <strong>Gestion Electronique de Documents, développé par Moussa KOUROUMA &copy; 2025</strong>
         </footer>
     </div>
 
@@ -153,24 +151,23 @@
         <script>
             $(document).ready(function() {
                 $(document.body).append(`
-            <div class="toast bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true"
-                 style="position: fixed; top: 1rem; right: 1rem; z-index: 1055;" data-delay="3000">
-                <div class="toast-header bg-success text-white">
-                    <i class="fas fa-check-circle mr-2"></i>
-                    <strong class="mr-auto">Succès</strong>
-                    <small>Maintenant</small>
-                    <button type="button" class="ml-2 mb-1 close text-white" data-dismiss="toast">&times;</button>
-                </div>
-                <div class="toast-body">
-                    {{ session('success') }}
-                </div>
-            </div>
-        `);
+                    <div class="toast bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true"
+                         style="position: fixed; top: 1rem; right: 1rem; z-index: 1055;" data-delay="3000">
+                        <div class="toast-header bg-success text-white">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <strong class="mr-auto">Succès</strong>
+                            <small>Maintenant</small>
+                            <button type="button" class="ml-2 mb-1 close text-white" data-dismiss="toast">&times;</button>
+                        </div>
+                        <div class="toast-body">
+                            {{ session('success') }}
+                        </div>
+                    </div>
+                `);
                 $('.toast').toast('show');
             });
         </script>
     @endif
 
 </body>
-
 </html>
