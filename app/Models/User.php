@@ -24,7 +24,7 @@ class User extends Authenticatable
         'password',
         'role',
        // 'photo',
-        //'photo_profil', 
+        'photo_profil', 
     ];
 
     // 🔗 Un utilisateur peut enregistrer plusieurs courriers

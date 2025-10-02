@@ -14,10 +14,10 @@
 
                 <div class="card-body text-center">
                     {{-- Photo de profil --}}
-                    {{-- <div class="mb-3">
+                    <div class="mb-3">
                         <img src="{{ $user->photo_profil ? asset('storage/'.$user->photo_profil) : asset('images/default-profile.png') }}" 
                              alt="Photo de profil" class="rounded-circle shadow" width="150" height="150" style="object-fit:cover;">
-                    </div> --}}
+                    </div>
 
                     {{-- Nom --}}
                     <h3 class="font-weight-bold text-dark">{{ $user->name }}</h3>

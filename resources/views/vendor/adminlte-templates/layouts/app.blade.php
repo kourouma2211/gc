@@ -58,22 +58,19 @@
             </a>
 
             <!-- Profil utilisateur -->
-           {{-- 
-                <div class="sidebar-user text-center p-3 mb-3" style="background-color: #1e3a8a; border-radius: 8px;">
-                    <div class="image mb-2">
-                        <img src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
-                            class="img-circle elevation-3" alt="Photo de profil de {{ Auth::user()->name }}"
-                            style="width:80px; height:80px; border:3px solid #fff; object-fit:cover;">
-                    </div>
-                    <div class="info">
-                        <a href="{{ route('profile.index') }}" class="d-block text-white font-weight-bold">
-                            {{ Auth::user()->name }}
-                        </a>
-                        <small class="text-light">{{ Auth::user()->email }}</small>
-                    </div>
-                </div> 
-            
-            --}} 
+            <div class="sidebar-user text-center p-3 mb-3" style="background-color: #1e3a8a; border-radius: 8px;">
+                <div class="image mb-2">
+                    <img src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
+                        class="img-circle elevation-3" alt="Photo de profil de {{ Auth::user()->name }}"
+                        style="width:80px; height:80px; border:3px solid #fff; object-fit:cover;">
+                </div>
+                <div class="info">
+                    <a href="{{ route('profile.index') }}" class="d-block text-white font-weight-bold">
+                        {{ Auth::user()->name }}
+                    </a>
+                    <small class="text-light">{{ Auth::user()->email }}</small>
+                </div>
+            </div>
 
             <!-- Menu -->
             <div class="sidebar">

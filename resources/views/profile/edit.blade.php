@@ -67,7 +67,7 @@
                         </div>
 
                         {{-- Photo de profil --}}
-                        {{-- <div class="form-group">
+                        <div class="form-group">
                             <label for="photo_profil">Photo de profil</label>
                             <div class="mb-3">
                                 <img id="photoPreview" 
@@ -80,7 +80,7 @@
                             @error('photo_profil')
                                 <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
-                        </div> --}}
+                        </div>
 
                         {{-- Boutons --}}
                         <div class="form-group text-right">
@@ -100,7 +100,7 @@
 </div>
 
 {{-- Aperçu instantané photo --}}
-{{-- <script>
+<script>
     function previewPhoto(event) {
         const reader = new FileReader();
         reader.onload = function(){
@@ -108,5 +108,5 @@
         }
         reader.readAsDataURL(event.target.files[0]);
     }
-</script> --}}
+</script>
 @endsection
