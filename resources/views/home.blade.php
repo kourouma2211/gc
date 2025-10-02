@@ -6,11 +6,11 @@
     <div class="container-fluid">
         <div class="row mb-4">
             <!-- Profil utilisateur -->
-            <div class="col-12 col-md-4 mb-3">
+           {{--  <div class="col-12 col-md-4 mb-3">
                 <div class="card card-primary card-outline shadow">
                     <div class="card-body box-profile text-center">
+
                         
-                        {{-- Photo de profil --}}
                         <img class="profile-user-img img-fluid img-circle mb-3"
                             src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
                             alt="Photo de Profil" style="width:120px;height:120px;object-fit:cover;">
@@ -23,7 +23,7 @@
                         </a>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
             <!-- Statistiques rapides -->
             <div class="col-12 col-md-8">
@@ -151,10 +151,13 @@
             type: 'line',
             data: {
                 labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
-                datasets: [
-                    {
+                datasets: [{
                         label: 'Entrants',
-                        data: [{{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}, {{ $entrant }}],
+                        data: [{{ $entrant }}, {{ $entrant }}, {{ $entrant }},
+                            {{ $entrant }}, {{ $entrant }}, {{ $entrant }},
+                            {{ $entrant }}, {{ $entrant }}, {{ $entrant }},
+                            {{ $entrant }}, {{ $entrant }}, {{ $entrant }}
+                        ],
                         borderColor: 'rgba(75, 192, 192, 1)',
                         backgroundColor: 'rgba(75, 192, 192, 0.2)',
                         fill: true,
@@ -162,7 +165,11 @@
                     },
                     {
                         label: 'Sortants',
-                        data: [{{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}, {{ $sortant }}],
+                        data: [{{ $sortant }}, {{ $sortant }}, {{ $sortant }},
+                            {{ $sortant }}, {{ $sortant }}, {{ $sortant }},
+                            {{ $sortant }}, {{ $sortant }}, {{ $sortant }},
+                            {{ $sortant }}, {{ $sortant }}, {{ $sortant }}
+                        ],
                         borderColor: 'rgba(255, 99, 132, 1)',
                         backgroundColor: 'rgba(255, 99, 132, 0.2)',
                         fill: true,
@@ -181,21 +188,53 @@
         });
 
         // DataTables AJAX
-        $(function () {
+        $(function() {
             $('#courriersTable').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('courriers.data') }}',
-                columns: [
-                    { data: 'id', name: 'id' },
-                    { data: 'reference', name: 'reference' },
-                    { data: 'objet', name: 'objet' },
-                    { data: 'expediteur', name: 'expediteur' },
-                    { data: 'destinataire', name: 'destinataire' },
-                    { data: 'date_reception', name: 'date_reception' },
-                    { data: 'sens', name: 'sens', orderable: false, searchable: false },
-                    { data: 'statut', name: 'statut', orderable: false, searchable: false },
-                    { data: 'action', name: 'action', orderable: false, searchable: false }
+                columns: [{
+                        data: 'id',
+                        name: 'id'
+                    },
+                    {
+                        data: 'reference',
+                        name: 'reference'
+                    },
+                    {
+                        data: 'objet',
+                        name: 'objet'
+                    },
+                    {
+                        data: 'expediteur',
+                        name: 'expediteur'
+                    },
+                    {
+                        data: 'destinataire',
+                        name: 'destinataire'
+                    },
+                    {
+                        data: 'date_reception',
+                        name: 'date_reception'
+                    },
+                    {
+                        data: 'sens',
+                        name: 'sens',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'statut',
+                        name: 'statut',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
                 ]
             });
         });
