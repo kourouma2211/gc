@@ -51,26 +51,29 @@
         <!-- Sidebar -->
         <aside class="main-sidebar sidebar-dark-primary elevation-4">
             <!-- Logo / Nom -->
-            {{-- <a href="{{ url('/') }}" class="brand-link text-center">
+            <a href="{{ url('/') }}" class="brand-link text-center">
                 <img src="{{ asset('logo.png') }}" alt="Logo" class="brand-image img-circle elevation-3"
                     style="opacity:.9; width:35px; height:35px; object-fit:cover;">
                 <span class="brand-text font-weight-light">📨 Gestion Courriers</span>
-            </a> --}}
+            </a>
 
             <!-- Profil utilisateur -->
-            {{-- <div class="sidebar-user text-center p-3 mb-3" style="background-color: #1e3a8a; border-radius: 8px;">
-                <div class="image mb-2">
-                    <img src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
-                        class="img-circle elevation-3" alt="Photo de profil de {{ Auth::user()->name }}"
-                        style="width:80px; height:80px; border:3px solid #fff; object-fit:cover;">
-                </div>
-                <div class="info">
-                    <a href="{{ route('profile.index') }}" class="d-block text-white font-weight-bold">
-                        {{ Auth::user()->name }}
-                    </a>
-                    <small class="text-light">{{ Auth::user()->email }}</small>
-                </div>
-            </div> --}}
+           {{-- 
+                <div class="sidebar-user text-center p-3 mb-3" style="background-color: #1e3a8a; border-radius: 8px;">
+                    <div class="image mb-2">
+                        <img src="{{ Auth::user()->photo_profil ? asset('storage/' . Auth::user()->photo_profil) : asset('images/default-avatar.png') }}"
+                            class="img-circle elevation-3" alt="Photo de profil de {{ Auth::user()->name }}"
+                            style="width:80px; height:80px; border:3px solid #fff; object-fit:cover;">
+                    </div>
+                    <div class="info">
+                        <a href="{{ route('profile.index') }}" class="d-block text-white font-weight-bold">
+                            {{ Auth::user()->name }}
+                        </a>
+                        <small class="text-light">{{ Auth::user()->email }}</small>
+                    </div>
+                </div> 
+            
+            --}} 
 
             <!-- Menu -->
             <div class="sidebar">
@@ -78,7 +81,14 @@
                     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
                         data-accordion="false">
 
-                        
+                        <!-- Mon Profil -->
+                        <li class="nav-item">
+                            <a href="{{ route('profile.index') }}"
+                                class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                                <i class="nav-icon fas fa-user"></i>
+                                <p>Mon Profil</p>
+                            </a>
+                        </li>
 
                         <!-- Menu Gestion des Courriers -->
                         <li class="nav-item has-treeview 
